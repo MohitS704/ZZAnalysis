@@ -59,7 +59,8 @@ class MELAProbHelper():
                 'addPmavjj': False,
                 'addPmavjj_true': False,
                 "dividep": None,
-                "H_MassWidth": [125, 0.00407]
+                "H_MassWidth": [125, 0.00407],
+                'zzh_prod_mcfm': False
             }
         
 
@@ -266,6 +267,7 @@ class MELAProbHelper():
                                 state["production"],
                             )
                             self.MELA.differentiate_HWW_HZZ = prob["separatewwzz"]
+                            self.MELA.ZZH_prod_MCFM = prob['zzh_prod_mcfm']
                             self.MELA.setMelaLeptonInterference(state["leptonInterference"])
                             for coupl, coupl_val in prob["Couplings"].items():
                                 setattr(self.MELA, coupl, coupl_val)
@@ -335,6 +337,7 @@ class MELAProbHelper():
                 MELA_computeprop = prob["computeprop"]
                 MELA_propscheme = check_enum(prob["propscheme"], Mela.ResonancePropagatorScheme)
                 MELA_separatewwzz = prob["separatewwzz"]
+                MELA_ZZH_PROD_MCFM = prob['zzh_prod_mcfm']
                 MELA_useconstant = prob["useconstant"]
                 MELA_matchMx = prob["match_mX"]
                 MELA_leptoninterference = check_enum(prob["lepton_interference"], Mela.LeptonInterference)
@@ -350,6 +353,7 @@ class MELAProbHelper():
                 ### Configure MELA for the event. 
                 self.MELA.setProcess(MELA_Process, MELA_MatrixElement, MELA_Production)
                 self.MELA.differentiate_HWW_HZZ = MELA_separatewwzz
+                self.MELA.ZZH_prod_MCFM = prob['zzh_prod_mcfm']
                 self.MELA.setMelaLeptonInterference(MELA_leptoninterference)
                 self.MELA.setMelaHiggsMassWidth(MELA_HMass, MELA_HWidth, 0) 
                 self.MELA.setMelaHiggsMassWidth(MELA_HMass, MELA_HWidth, 1) 
