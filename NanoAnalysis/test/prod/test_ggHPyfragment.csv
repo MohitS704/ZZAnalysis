@@ -1,0 +1,2 @@
+identifier,process,crossSection=-1,BR=1,execute=True,dataset,prefix,pattern,splitLevel,::variables,::pyFragments,comment
+GluGlutoContinto2Zto2E2Mu,,6.11932,1,,/GluGlutoContinto2Zto2E2Mu_M4L-70_4LFilter_newPS_TuneCP5_13p6TeV_mcfm-pythia8/Run3Summer22NanoAODv12-130X_mcRun3_2022_realistic_v5-v2/NANOAODSIM,dbs,root://cms-xrd-global.cern.ch/,4,IsSIGNAL=True;APPLY_QCD_GGF_UNCERT=True;APPLY_K_NNLOQCD_ZZGG=1;LEPTON_SETUP=2022;DATA_TAG=pre_EE,VBS_Reco.py;GluGlutoContinto2Zto2E2Mu.py,
