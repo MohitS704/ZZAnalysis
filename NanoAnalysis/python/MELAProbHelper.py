@@ -60,7 +60,7 @@ class MELAProbHelper():
                 'addPmavjj_true': False,
                 "dividep": None,
                 "H_MassWidth": [125, 0.00407],
-                'zzh_prod_mcfm': False
+                'zzh_prod_mcfm': True
             }
         
 

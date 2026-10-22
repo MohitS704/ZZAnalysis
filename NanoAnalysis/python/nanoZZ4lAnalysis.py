@@ -309,6 +309,8 @@ if IsMC:
                                                'GenJet*',
                                                *(['ggH_NNLOPS_Weight'] if APPLY_QCD_GGF_UNCERT else []),
                                                'GenZZ_FinalState',
+                                               'LHEPart*',
+                                               'LHEMela*'
                                                ],
                                       #Stop further processing for events that don't have 4 reco leps
                                       continueFor = postPresel
@@ -366,6 +368,7 @@ branchsel_out = ['drop *',
                  #'keep Flag*',
                  *(['keep MET_pt'] if NANOVERSION <=12 else ['keep PFMET_pt']),
                  *(['keep LHEMela*'] if ADD_LHE_PROB else []),
+                 'keep KFactor*'
                  ]
 
 if IsMC:
