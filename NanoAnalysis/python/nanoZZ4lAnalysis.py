@@ -393,7 +393,6 @@ if IsMC:
                               'keep passedFiducial',
                               'keep LHEPart*',
                               'keep HTXS_*',
-                              'keep LHEMela*'
                               ])
 
 branchsel_in.extend(branchsel_in_ext)
