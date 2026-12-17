@@ -1764,3 +1764,6 @@ for __prob in __probs:
     setConf("probabilities", __prob, append=True)
     
 del __probs, __prob
+
+setConf("bestCandByMELA", True)
+setConf("MUON_ID_BYMVA", True)
