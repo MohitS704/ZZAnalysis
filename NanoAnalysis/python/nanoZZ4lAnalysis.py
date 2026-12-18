@@ -384,7 +384,7 @@ branchsel_out = ['drop *',
                  #'keep Flag*',
                  *(['keep MET_pt'] if NANOVERSION <=12 else ['keep PFMET_pt']),
                  *(['keep LHEMela*'] if ADD_LHE_PROB else []),
-                 'keep KFactor*'
+                 'keep KFactor*',
                  *(branchsel_Electron),
                  *(branchsel_Muon),
                  *(branchsel_Jet),                
