@@ -280,22 +280,26 @@ if IsMC:
     # from ZZAnalysis.NanoAnalysis.genExtraFiller import *
     # post_sequence.append(genExtraFiller(mela)) Gen-level angles (not to be confused with LHE-level angles, filled by LHEAngProbFiller
     
+    # LHE angles/probabilities. These must run before weightFiller, since the
+    # ggZZ/qqZZ k-factors are evaluated at LHEMela_ZZmass.
+    lhe_sequence = []
     if ADD_LHE_PROB:
         if runMELA == False:
             print("ADD_LHE_PROB requires runMELA=True")
             exit(1)
-        from ZZAnalysis.NanoAnalysis.LHEAngProbFiller import * 
+        from ZZAnalysis.NanoAnalysis.LHEAngProbFiller import *
         if NANOVERSION >= 15:
-            from ZZAnalysis.NanoAnalysis.LHEFiller import * 
-            post_sequence.append(LHEFiller())
-        post_sequence.append(LHEAngProbFiller(mela, NANOVERSION, melaSettings))
+            from ZZAnalysis.NanoAnalysis.LHEFiller import *
+            lhe_sequence.append(LHEFiller())
+        lhe_sequence.append(LHEAngProbFiller(mela, NANOVERSION, melaSettings))
     
     if ADD_ALLEVENTS: # Add modules that produce the variables to be stored for all events at the beginning
         from ZZAnalysis.NanoAnalysis.genFiller import *
         from ZZAnalysis.NanoAnalysis.cloneBranches import *
         pre_sequence = [puWeight(LEPTON_SETUP, DATA_TAG),
                         mcTruth, # for GenZZ_FinalState
-                        weights, 
+                        *lhe_sequence, # must precede weights (k-factors need LHEMela_ZZmass)
+                        weights,
                         genFiller(mela, dump=False),
                         cloneBranches(treeName='AllEvents',
                                       varlist=['run', 'luminosityBlock', 'event',
@@ -313,7 +317,6 @@ if IsMC:
                                                *(['ggH_NNLOPS_Weight'] if APPLY_QCD_GGF_UNCERT else []),
                                                'GenZZ_FinalState',
                                                'LHEPart*',
-                                               'LHEMela*'
                                                ],
                                       #Stop further processing for events that don't have 4 reco leps
                                       continueFor = postPresel
@@ -321,7 +324,8 @@ if IsMC:
                         ] + pre_sequence
 
     else : # Add them at the end, so that they are run only for selected events
-        post_sequence.extend([puWeight(LEPTON_SETUP,DATA_TAG),
+        post_sequence.extend([*lhe_sequence,
+                              puWeight(LEPTON_SETUP,DATA_TAG),
                               mcTruth,
                               weights,
                               #genFiller(mela, dump=False), # Not required when ADD_ALLEVENTS = False?
